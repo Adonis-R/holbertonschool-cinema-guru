@@ -1,0 +1,237 @@
+/* ===================== */
+/* ======= TAGS ========= */
+/* ===================== */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tag {
+  background: #1b1b1b;
+  border: 1px solid #E31C25;
+  color: #e6e6e6;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tag:hover {
+  filter: brightness(1.05);
+}
+
+.tag--selected {
+  background: #E31C25;
+  border-color: #E31C25;
+  color: #ffffff;
+}
+
+.tag--filter {
+  opacity: 1;
+}
+
+/* ===================== */
+/* ======= FILTER ====== */
+/* ===================== */
+
+.filter {
+  width: 100%;
+  background: #2a2a2a;
+  border: 6px solid #111;
+  padding: 14px;
+  box-sizing: border-box;
+}
+
+/* Layout: left inputs, right tags */
+.filter__layout {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 16px;
+  align-items: start;
+}
+
+.filter__left {
+  min-width: 0;
+}
+
+/* SearchBar should NOT stretch full width */
+.filter__left .general-searchbar {
+  max-width: 360px; /* ajuste 320-380 si besoin */
+}
+
+/* Min/Max/Sort row under search */
+.filter__row {
+  display: grid;
+  grid-template-columns: 140px 140px 180px;
+  gap: 12px;
+  align-items: end;
+  margin-top: 10px;
+}
+
+/* Search input background */
+.filter .general-searchbar__input {
+  background: #1f1f1f;
+}
+
+/* Right tags aligned LEFT (like figma) */
+.filter__right {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.tags--right {
+  justify-content: flex-start;
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .filter__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .filter__left .general-searchbar {
+    max-width: 100%;
+  }
+
+  .filter__right {
+    justify-content: flex-start;
+  }
+
+  .tags--right {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 900px) {
+  .filter__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ===================== */
+/* ===== MOVIE CARD ===== */
+/* ===================== */
+
+.movie-card {
+  list-style: none;
+  width: 300px;
+  height: 398px;
+  background: #2a2a2a;
+  border: 6px solid #111;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.movie-card__posterWrap {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+}
+
+.movie-card__poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.movie-card__actions {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.movie-card__icon {
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 20px;
+  width: 19px;
+  height: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  opacity: 0.75;
+  user-select: none;
+  transition: opacity 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+
+.movie-card__icon:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.movie-card__icon:active {
+  transform: translateY(1px);
+}
+
+.movie-card__icon.active {
+  opacity: 1;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.movie-card__body {
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.movie-card__title {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 24px 10px 8px;
+  font-size: 14px;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 1));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.movie-card__plot {
+  margin: 0 0 16px;
+  font-size: 11px;
+  color: #cfcfcf;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.movie-card__genres {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  overflow: hidden;
+  justify-content: center;
+}
+
+.movie-card__genre {
+  background: #E31C25;
+  border: 1px solid #E31C25;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+}
